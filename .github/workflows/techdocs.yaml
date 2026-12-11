@@ -32,7 +32,7 @@ jobs:
     with:
       publish: ${{ github.event_name != 'pull_request' && vars.TECHDOCS_PUBLISH == 'true' }}
       # Building needs no lab access; only the upload goes to the lab MinIO.
-      runs-on: ${{ (github.event_name != 'pull_request' && vars.TECHDOCS_PUBLISH == 'true') && 'dagger-labda' || 'ubuntu-latest' }}
+      runs-on: ${{ (github.event_name != 'pull_request' && vars.TECHDOCS_PUBLISH == 'true') && 'dagger-labul' || 'ubuntu-latest' }}
       endpoint: https://minio.sthings-platform.4sthings.tiab.ssc.sva.de
       ca-cert: ${{ vars.TECHDOCS_CA_CERT }}
     secrets:
