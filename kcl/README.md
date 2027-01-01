@@ -8,13 +8,13 @@ KCL-based Kubernetes manifests for homerun2-k8s-pitcher. Renders Namespace, Serv
 
 ```bash
 # render with a profile file
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters-file tests/kcl-deploy-profile.yaml \
   export --path /tmp/rendered-k8s-pitcher.yaml
 
 # render with inline parameters
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters 'config.image=ghcr.io/stuttgart-things/homerun2-k8s-pitcher:v0.1.1,config.namespace=homerun2-flux,config.authToken=changeme' \
   export --path /tmp/rendered-k8s-pitcher.yaml
@@ -33,7 +33,7 @@ kcl run kcl/main.k \
 
 ```bash
 # render + apply
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters-file tests/kcl-deploy-profile.yaml \
   export --path /tmp/rendered-k8s-pitcher.yaml
