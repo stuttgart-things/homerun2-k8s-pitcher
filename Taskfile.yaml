@@ -21,7 +21,7 @@ vars:
     sh: basename $(pwd)
   ORGA_NAME: stuttgart-things
   GO_MODULE: github.com/{{ .ORGA_NAME }}/{{ .PROJECT }}
-  DAGGER_MODULE_DIR: ./dagger
+  DAGGER_MODULE_DIR: ./.dagger/homerun2-k8s-pitcher
   SOURCE_CODE_DIR: "."
   LINT_REPORT_PATH: /tmp/lint-report-{{ .PROJECT }}.txt
   TEST_REPORT_PATH: /tmp/test-report-{{ .PROJECT }}.txt
@@ -81,5 +81,5 @@ tasks:
       PASSWORD: mypass # pragma: allowlist secret
     cmds:
       - |
-        dagger call -m github.com/stuttgart-things/dagger/homerun@v0.72.0 \
+        dagger call -m github.com/stuttgart-things/dagger/homerun@v1.1.0 \
           run-redis --port {{ .PORT }} --password "{{ .PASSWORD }}" up

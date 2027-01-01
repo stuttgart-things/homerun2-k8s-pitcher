@@ -7,14 +7,14 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun2-k8s-pitcher/internal/dagger"
 	"fmt"
 )
 
-type Dagger struct{}
+type Homerun2K8sPitcher struct{}
 
 // Lint runs golangci-lint on the source code
-func (m *Dagger) Lint(
+func (m *Homerun2K8sPitcher) Lint(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -27,7 +27,7 @@ func (m *Dagger) Lint(
 }
 
 // Build compiles the Go binary
-func (m *Dagger) Build(
+func (m *Homerun2K8sPitcher) Build(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -57,7 +57,7 @@ func (m *Dagger) Build(
 }
 
 // BuildImage builds a container image using ko and optionally pushes it
-func (m *Dagger) BuildImage(
+func (m *Homerun2K8sPitcher) BuildImage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -74,7 +74,7 @@ func (m *Dagger) BuildImage(
 }
 
 // ScanImage scans a container image for vulnerabilities using Trivy
-func (m *Dagger) ScanImage(
+func (m *Homerun2K8sPitcher) ScanImage(
 	ctx context.Context,
 	imageRef string,
 	// +optional
@@ -90,7 +90,7 @@ func (m *Dagger) ScanImage(
 // Since k8s-pitcher requires a Kubernetes cluster, the integration test
 // validates build success, binary execution, and correct exit behavior
 // when no cluster is available (expected in CI).
-func (m *Dagger) BuildAndTestBinary(
+func (m *Homerun2K8sPitcher) BuildAndTestBinary(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional

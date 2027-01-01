@@ -11,7 +11,7 @@ homerun2-k8s-pitcher — Go microservice that watches a Kubernetes cluster via i
 - **Queue**: Redis Streams via `homerun-library`
 - **Config**: YAML profile (`K8sPitcherProfile`)
 - **Build**: ko (`.ko.yaml`), no Dockerfile
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger modules (`.dagger/homerun2-k8s-pitcher/main.go`), Taskfile
 - **Deploy**: KCL manifests (`kcl/`), GitHub Actions, semantic-release
 
 ## Architecture
